@@ -1,0 +1,433 @@
+
+/* ---------- CSS VARIABLES ---------- */
+/*
+   :root targets the top-level element (<html>).
+   CSS variables (custom properties) start with --.
+   You define them once here, then use them everywhere with var(--name).
+   If you ever change a color, you change it in ONE place.
+*/
+
+:root {
+  --paper: #F1F3FA;       
+  --ink: #12163A;        
+  --blue: #2B3FD6;        
+  --mark: #FFE14D;        
+  --card: #FFFFFF;        
+  --muted: #565E86;       
+  --soft: #E8ECF9;        
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+ul {
+  list-style: none;
+}
+
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+.nav-logo h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+
+.nav-links a {
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+/*
+   .nav-cta = the "Get Started" link, styled to look like a button.
+
+   background-color = fills the background with your brand blue.
+   color = text color (white, so it's readable on the blue background).
+   padding = space inside the button (vertical horizontal).
+   border-radius: 8px = rounds the corners. Higher number = rounder.
+   font-weight: 600 = semi-bold.
+
+   transition: background-color 0.2s = smooth color change on hover.
+*/
+
+.nav-cta {
+  background-color: var(--blue);
+  color: #FFFFFF;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+/*
+   .nav-cta:hover = darken the button slightly when hovered.
+   This gives the user visual feedback that it's clickable.
+*/
+
+.nav-cta:hover {
+  background-color: #1f2fa8;
+  color: #FFFFFF;
+}
+
+
+/* ============================================
+               HERO SECTION
+   ============================================ */
+/*
+   .hero = the big first section visitors see.
+
+   min-height: 85vh = the section is at LEAST 85% of the screen height.
+   "vh" = viewport height. 100vh = full screen. 85vh leaves room for the nav.
+
+   display: flex = enables flexbox.
+   flex-direction: column = stacks children vertically (top to bottom)
+   instead of the default row (left to right).
+
+   justify-content: center = vertically centers the content.
+   align-items: center = horizontally centers the content.
+
+   text-align: center = centers the TEXT inside each element.
+   (align-items centers the BOXES, text-align centers the WORDS inside them.)
+
+   padding = space inside the section so content doesn't touch the edges.
+*/
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+/*
+   .hero h2 = the big headline.
+
+   font-size: 3.5rem = very large (56px). This is the first thing visitors read.
+   font-weight: 800 = extra bold — heavy and attention-grabbing.
+
+   line-height: 1.1 = tighter line spacing than body text.
+   For large headings, 1.6 would look too spread out.
+   1.1 keeps the lines close together, which looks more impactful.
+
+   max-width: 700px = prevents the headline from stretching too wide
+   on big screens. Long lines of text are hard to read.
+
+   margin-bottom: 1.5rem = space below the heading before the subtitle.
+*/
+
+.hero h2 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  max-width: 700px;
+  margin-bottom: 1.5rem;
+}
+
+/*
+   .hero-subtitle = the description paragraph under the headline.
+
+   font-size: 1.2rem = slightly larger than body text so it's easy to read.
+   color: var(--muted) = lighter than the heading, creates visual hierarchy.
+   "Visual hierarchy" = making important things stand out more than less important things.
+
+   max-width: 550px = keeps the paragraph narrow for readability.
+   The ideal line length is 50-75 characters.
+
+   margin-bottom: 2rem = space before the button.
+*/
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 550px;
+  margin-bottom: 2rem;
+}
+
+/*
+   .hero-btn = the "Start studying" call-to-action button.
+
+   display: inline-block = allows padding and sizing on the <a> element.
+   By default, <a> is "inline" which ignores width/height and vertical padding.
+   "inline-block" fixes that while keeping it in the flow of text.
+
+   background-color = your brand blue.
+   color = white text.
+   padding = generous space inside (makes the button feel chunky and tappable).
+   border-radius: 10px = rounded corners.
+   font-size: 1.1rem = slightly larger than normal text.
+   font-weight: 600 = semi-bold.
+
+   transition: transform 0.2s, background-color 0.2s = smooth animation
+   for both movement and color when hovered.
+*/
+
+.hero-btn {
+  display: inline-block;
+  background-color: var(--blue);
+  color: #FFFFFF;
+  padding: 0.9rem 2.25rem;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+/*
+   .hero-btn:hover = what happens when you hover the button.
+
+   background-color = slightly darker blue.
+   transform: translateY(-2px) = moves the button UP by 2 pixels,
+   creating a subtle "lift" effect that makes it feel interactive.
+*/
+
+.hero-btn:hover {
+  background-color: #1f2fa8;
+  transform: translateY(-2px);
+}
+
+
+/* ============================================
+             FEATURES SECTION
+   ============================================ */
+/*
+   .features = the section showing what Cramsly offers.
+
+   padding: 5rem 2rem = lots of vertical space (5rem top/bottom)
+   to separate it visually from the hero and about sections.
+
+   max-width and margin: 0 auto = keep content centered and not too wide.
+*/
+
+.features {
+  padding: 5rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/*
+   .features h2 = section heading.
+   text-align: center = centered.
+   margin-bottom: 3rem = big gap before the feature cards.
+   font-size: 2rem = 32px.
+*/
+
+.features h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/*
+   .features-grid = the container for the three feature cards.
+
+   display: grid = enables CSS Grid layout.
+   Grid lets you create rows and columns easily.
+
+   grid-template-columns: repeat(3, 1fr) = creates 3 equal columns.
+   "repeat(3, 1fr)" means "make 3 columns, each taking 1 fraction of space."
+   "1fr" = one fraction of the available space. Three 1fr columns = three equal thirds.
+
+   gap: 2rem = space between the grid items (cards).
+*/
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/*
+   .feature-card = each individual feature box.
+
+   background-color: var(--card) = white background so they stand out from the page.
+   padding: 2rem = space inside each card.
+   border-radius: 12px = rounded corners (12px is a modern, friendly look).
+
+   border: 1px solid var(--soft) = a very subtle border.
+   "1px" = thickness. "solid" = style (not dashed or dotted).
+   var(--soft) = your light blue color, barely visible but adds definition.
+*/
+
+.feature-card {
+  background-color: var(--card);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--soft);
+}
+
+/*
+   .feature-card h3 = the title inside each card.
+
+   margin-bottom: 0.75rem = small gap between the title and description.
+   font-size: 1.15rem = slightly larger than body text.
+*/
+
+.feature-card h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/*
+   .feature-card p = the description text inside each card.
+   color: var(--muted) = lighter color for less visual weight than the heading.
+   font-size: 0.95rem = slightly smaller than default.
+*/
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+
+/* ============================================
+              ABOUT SECTION
+   ============================================ */
+/*
+   .about = the section with your personal story.
+
+   padding: 5rem 2rem = vertical breathing room.
+   max-width: 700px = keeps the text narrow for readability.
+   margin: 0 auto = centers it.
+*/
+
+.about {
+  padding: 5rem 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/*
+   .about h2 = the "About Cramsly" heading.
+   margin-bottom: 1.5rem = space before the paragraph.
+*/
+
+.about h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+/*
+   .about p = the paragraph text in the about section.
+   color: var(--muted) = lighter than headings for hierarchy.
+   font-size: 1.05rem = just slightly above default for readability.
+*/
+
+.about p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+
+/* ============================================
+                 FOOTER
+   ============================================ */
+/*
+   footer = the bottom of the page.
+
+   text-align: center = centers the copyright text.
+   padding: 2rem = space inside.
+   color: var(--muted) = subtle, doesn't compete for attention.
+   font-size: 0.9rem = smaller than body text — it's secondary info.
+
+   border-top: 1px solid var(--soft) = a thin line separating footer from content.
+*/
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--soft);
+}
+
+
+/* ============================================
+           RESPONSIVE DESIGN (MOBILE)
+   ============================================ */
+/*
+   @media = a media query. It applies styles ONLY when a condition is true.
+
+   (max-width: 768px) = "if the screen is 768 pixels wide or less."
+   768px is roughly the width of a tablet in portrait mode.
+   Everything inside this block overrides the styles above on small screens.
+
+   This is how responsive design works — you write desktop styles first,
+   then override specific things for smaller screens.
+*/
+
+@media (max-width: 768px) {
+
+  /*
+     On mobile, the headline is too big at 3.5rem.
+     Scale it down so it doesn't overflow.
+  */
+  .hero h2 {
+    font-size: 2.25rem;
+  }
+
+  /*
+     On mobile, 3 columns don't fit.
+     Change to 1 column so cards stack vertically.
+  */
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /*
+     The nav links might be too cramped on mobile.
+     Reduce the gap between them.
+  */
+  .nav-links {
+    gap: 1rem;
+  }
+
+  /*
+     Smaller font for nav links on mobile.
+  */
+  .nav-links a {
+    font-size: 0.9rem;
+  }
+}
