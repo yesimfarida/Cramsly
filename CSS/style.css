@@ -24,25 +24,23 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0D1130;
-    --grid: rgba(140, 160, 255, .06);
-    --card: #171C47;
-    --ink: #EEF0FF;
-    --edge: #C9D0FF;
-    --muted: #9AA3D6;
-    --line: #2A3166;
-    --rule: #2C356E;
-    --soft: #1F2556;
-    --blue: #8795FF;
-    --on-blue: #0D1130;
-    --red: #FF7479;
-    --on-red: #1A0509;
-    --green: #4FD1A0;
-    --on-green: #06241A;
-    --shadow: 0 14px 26px -16px rgba(0, 0, 0, .7);
-  }
+.dark {
+  --paper: #0D1130;
+  --grid: rgba(140, 160, 255, .06);
+  --card: #171C47;
+  --ink: #EEF0FF;
+  --edge: #C9D0FF;
+  --muted: #9AA3D6;
+  --line: #2A3166;
+  --rule: #2C356E;
+  --soft: #1F2556;
+  --blue: #8795FF;
+  --on-blue: #001130;
+  --red: #FF7479;
+  --on-red: #1A0509;
+  --green: #4FD1A0;
+  --on-green: #06241A;
+  --shadow: 0 14px 26px -16px rgba(0, 0, 0, .7);
 }
 
 * { box-sizing: border-box; }
@@ -335,4 +333,26 @@ dialog::backdrop { background: rgba(13, 17, 48, .6); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  padding: 0.25rem;
+  line-height: 1;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  padding: 0.5rem;
+  line-height: 1;
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 999;
 }
