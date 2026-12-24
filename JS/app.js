@@ -380,9 +380,11 @@
       : `<a class="btn primary" href="#/study/${d.id}/all">Review all ${n} cards</a>`;
     const quizBtn = n >= 4
       ? `<a class="btn" href="#/quiz/${d.id}">Take quiz</a>`
-      : `<button class="btn" disabled title="Add at least 4 cards to take a quiz">Take quiz</button>`;
+      : `<button class="btn" disabled title="Add at least 4 cards to take a quiz">Take quiz (need ${4 - n} more)</button>`;
 
-    const rows = d.cards.map(c => {
+    const filterTerm = (C.state.cardFilter || '').toLowerCase();
+    const filteredCards = filterTerm ? d.cards.filter(c => c.t.toLowerCase().includes(filterTerm) || c.d.toLowerCase().includes(filterTerm)) : d.cards;
+    const rows = filteredCards.map(c => {
       if (editing === c.id) {
         return `
           <form class="crow editing" data-form="editCard" data-deck="${d.id}" data-id="${c.id}">
@@ -442,6 +444,7 @@
         </form>
       </details>
 
+      ${n > 5 ? `<div class="search-bar"><input type="text" id="cardSearch" placeholder="Search cards..." autocomplete="off" value="${esc(C.state.cardFilter || '')}"></div>` : ''}
       ${n ? `<div class="clist">${rows}</div>` : '<p class="muted empty-note">No cards yet. Add your first one above.</p>'}
 
       <div class="danger"><button class="btn sm danger-btn" data-act="delDeck" data-deck="${d.id}">${icon('trash', 16)} Delete deck</button></div>`;
@@ -477,11 +480,19 @@
     }
 
     if (!S.queue.length) {
+      const accuracy = S.total ? Math.round((S.total - S.again) / S.total * 100) : 100;
+      const emoji = accuracy === 100 ? 'Perfect score!' : accuracy >= 80 ? 'Great work!' : accuracy >= 50 ? 'Keep it up!' : 'Practice makes perfect!';
       return `
         ${back}
         <div class="empty">
           <h1>Session complete</h1>
-          <p class="lead">You reviewed ${plural(S.total, 'card')}${S.again ? `. ${plural(S.again, 'card')} needed another try` : ''}.</p>
+          <p class="lead">${emoji}</p>
+          <div class="stats-row">
+            <div class="stat"><span class="stat-num">${S.total}</span><span class="stat-label">Cards reviewed</span></div>
+            <div class="stat"><span class="stat-num">${S.total - S.again}</span><span class="stat-label">Got it</span></div>
+            <div class="stat"><span class="stat-num">${S.again}</span><span class="stat-label">Needed retry</span></div>
+            <div class="stat"><span class="stat-num">${accuracy}%</span><span class="stat-label">Accuracy</span></div>
+          </div>
           <div class="actions">
             <a class="btn primary" href="#/deck/${id}">Back to deck</a>
             ${d.cards.length >= 4 ? `<a class="btn" href="#/quiz/${id}">Take quiz</a>` : ''}
@@ -502,7 +513,7 @@
       <div class="study-top">
         ${back}
         <span class="count">${S.done} of ${S.total}</span>
-        <button class="btn sm ${S.reverse ? 'on' : ''}" data-act="reverse" aria-pressed="${S.reverse}">Definition first</button>
+        <button class="btn sm ${S.reverse ? 'on' : ''}" data-act="reverse" aria-pressed="${S.reverse}" title="Show the definition side first, then reveal the term">Definition first</button>
       </div>
       <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
 
@@ -513,7 +524,7 @@
             <div class="face-text ${textSize(front)}">${esc(front)}</div>
           </div>
           <div class="face icard rear">
-            <div class="icard-head"><span>${rearLabel}</span></div>
+            <div class="icard-head"><span>${rearLabel}</span><button class="edit-link" data-act="editFromStudy" data-id="${c.id}" title="Edit this card">${icon('edit', 16)} Edit</button></div>
             <div class="face-text ${textSize(rear)}">${esc(rear)}</div>
           </div>
         </div>
@@ -553,17 +564,24 @@
 
     if (Q.i >= Q.items.length) {
       const missed = Q.missed.map(m => `
-        <div class="crow"><div class="ct">${esc(m.q)}</div><div class="cd">${esc(m.a)}</div></div>`).join('');
+        <div class="crow"><div class="ct">${esc(m.q)}</div><div class="cd">${esc(m.a)}</div><div class="row-actions"><button class="icon-btn" data-act="editCard" data-id="${m.cardId}" aria-label="Edit card">${icon('edit')}</button></div></div>`).join('');
+      const pctScore = Math.round(Q.score / Q.items.length * 100);
+      const quizMsg = pctScore === 100 ? 'Perfect!' : pctScore >= 80 ? 'Great work!' : pctScore >= 50 ? 'Getting there!' : 'Keep practising!';
       return `
         ${back}
         <div class="empty">
-          <h1>${Q.score} of ${Q.items.length} correct</h1>
+          <h1>${quizMsg}</h1>
+          <div class="stats-row">
+            <div class="stat"><span class="stat-num">${Q.score}/${Q.items.length}</span><span class="stat-label">Correct</span></div>
+            <div class="stat"><span class="stat-num">${pctScore}%</span><span class="stat-label">Score</span></div>
+            <div class="stat"><span class="stat-num">${Q.missed.length}</span><span class="stat-label">Missed</span></div>
+          </div>
           <div class="actions">
             ${Q.missed.length ? '<button class="btn primary" data-act="retryMissed">Retry missed cards</button>' : ''}
             <button class="btn ${Q.missed.length ? '' : 'primary'}" data-act="quizAgain">Quiz again</button>
             <a class="btn" href="#/deck/${id}">Back to deck</a>
           </div>
-          ${Q.missed.length ? `<h2 class="section">Review these</h2><div class="clist">${missed}</div>` : '<p class="lead">No misses. Nice work.</p>'}
+          ${Q.missed.length ? `<h2 class="section">Review these</h2><div class="clist">${missed}</div>` : ''}
         </div>`;
     }
 
@@ -629,7 +647,7 @@
   'use strict';
 
   const V = C.V;
-  const st = C.state = { study: null, quiz: null, editing: null, imp: null, focus: null, shareUrl: '' };
+  const st = C.state = { study: null, quiz: null, editing: null, imp: null, focus: null, shareUrl: '', cardFilter: '' };
   const $ = sel => document.querySelector(sel);
   const app = $('#app');
   const dlg = $('#dlg');
@@ -637,12 +655,18 @@
   /* ---------- small helpers ---------- */
 
   let toastTimer;
-  C.toast = msg => {
+  let undoAction = null;
+  C.toast = (msg, undoFn) => {
     const t = $('#toast');
-    t.textContent = msg;
+    undoAction = undoFn || null;
+    if (undoFn) {
+      t.innerHTML = C.esc(msg) + ' <button class="undo-btn" data-act="undoDelete">Undo</button>';
+    } else {
+      t.textContent = msg;
+    }
     t.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    toastTimer = setTimeout(() => { t.classList.remove('show'); undoAction = null; }, undoFn ? 5000 : 2400);
   };
 
   function dialog(html) {
@@ -662,7 +686,7 @@
 
     if (page !== 'study') st.study = null;
     if (page !== 'quiz') st.quiz = null;
-    if (page !== 'deck') st.editing = null;
+    if (page !== 'deck') { st.editing = null; st.cardFilter = ''; }
 
     let html;
     let key = page || 'home';
@@ -682,6 +706,17 @@
       const el = $(st.focus);
       if (el) el.focus();
       st.focus = null;
+    }
+
+    // Wire up card search input
+    const searchInput = $('#cardSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', e => {
+        C.state.cardFilter = e.target.value;
+        render(true);
+        const si = $('#cardSearch');
+        if (si) { si.focus(); si.selectionStart = si.selectionEnd = si.value.length; }
+      });
     }
   }
 
@@ -750,7 +785,7 @@
     newDeck: () => dialog(`
       <form data-form="newDeck">
         <h2>New deck</h2>
-        <label class="field"><span>Deck name</span><input name="name" maxlength="80" autocomplete="off" required placeholder="Biology, chapter 4"></label>
+        <label class="field"><span>Deck name</span><input name="name" maxlength="80" autocomplete="off" required placeholder="e.g. Spanish Vocabulary"></label>
         <div class="actions">
           <button class="btn primary" type="submit">Create deck</button>
           <button class="btn" type="button" data-act="close">Cancel</button>
@@ -787,16 +822,47 @@
       location.hash = '#/';
     },
 
-    editCard: el => { st.editing = el.dataset.id; render(true); },
+    editCard: el => {
+      st.editing = el.dataset.id;
+      // If called from quiz results, navigate to the deck page
+      const deckId = el.dataset.deck || (st.quiz && st.quiz.deckId);
+      if (deckId && location.hash.indexOf('/deck/') === -1) {
+        location.hash = '#/deck/' + deckId;
+      } else {
+        render(true);
+      }
+    },
     cancelEdit: () => { st.editing = null; render(true); },
 
     delCard: el => {
       const d = C.deck(el.dataset.deck);
       if (!d) return;
-      d.cards = d.cards.filter(c => c.id !== el.dataset.id);
+      const cardId = el.dataset.id;
+      const idx = d.cards.findIndex(c => c.id === cardId);
+      if (idx === -1) return;
+      const removed = d.cards.splice(idx, 1)[0];
       C.save();
       render(true);
-      C.toast('Card deleted');
+      C.toast('Card deleted', () => {
+        d.cards.splice(idx, 0, removed);
+        C.save();
+        render(true);
+      });
+    },
+
+    undoDelete: () => {
+      if (undoAction) {
+        undoAction();
+        undoAction = null;
+        const t = $('#toast');
+        t.classList.remove('show');
+        clearTimeout(toastTimer);
+      }
+    },
+
+    editFromStudy: el => {
+      st.editing = el.dataset.id;
+      location.hash = '#/deck/' + st.study.deckId;
     },
 
     flip,
