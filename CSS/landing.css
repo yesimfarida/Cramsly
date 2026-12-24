@@ -431,3 +431,84 @@ footer {
     font-size: 0.9rem;
   }
 }
+
+/* ---------- TOGGLE BUTTON ---------- */
+/*
+  .theme-toggle = the sun/moon button in the navbar.
+  
+  background: none = no background color (transparent).
+  border: none = no border.
+  cursor: pointer = shows the hand icon when hovering.
+  font-size: 1.25rem = makes the emoji a readable size.
+  padding: 0.25rem = tiny bit of space inside.
+  
+  We're styling a <button> to look like it's just an icon,
+  not a typical button with borders and backgrounds.
+*/
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  padding: 0.25rem;
+  line-height: 1;
+}
+
+
+/* ---------- DARK MODE ---------- */
+/*
+  .dark = this class gets added to <html> by the JavaScript 
+  when the user clicks the toggle.
+
+  Instead of @media (prefers-color-scheme: dark) which follows 
+  the device setting automatically, this is MANUAL — the user 
+  controls it, and their choice is saved.
+  
+  We override the CSS variables here. Because every style in 
+  this file uses var(--paper), var(--blue), etc., changing the 
+  variables here changes EVERYTHING that references them.
+*/
+
+.dark {
+  --paper: #0D1130;
+  --ink: #EEF0FF;
+  --blue: #8795FF;
+  --mark: #FFE14D;
+  --card: #171C47;
+  --muted: #9AA3D6;
+  --soft: #1F2556;
+}
+
+/*
+  In dark mode, the nav CTA button needs adjusted hover color 
+  since the base blue changed.
+*/
+
+.dark .nav-cta {
+  background-color: var(--blue);
+  color: #0D1130;
+}
+
+.dark .nav-cta:hover {
+  background-color: #9aa8ff;
+  color: #0D1130;
+}
+
+/*
+  The hero button also needs the same treatment.
+*/
+
+.dark .hero-btn {
+  background-color: var(--blue);
+  color: #0D1130;
+}
+
+.dark .hero-btn:hover {
+  background-color: #9aa8ff;
+}
+
+/*
+  Feature card border adjusts to the dark soft color automatically 
+  through var(--soft), so no extra rule needed there.
+*/
